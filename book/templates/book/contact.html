@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa | BookStore</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">📚 BookStore</div>
+    <nav class="nav-links">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="login.html" class="btn">Kirish</a>
+    </nav>
+  </div>
+</header>
+
+<section class="contact container">
+  <h2>Biz bilan boglaning</h2>
+  <form>
+    <input type="text" placeholder="Ism" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Xabar matni" required></textarea>
+    <button type="submit">Yuborish</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 BookStore</p>
+  </div>
+</footer>
+
+<script src="{% static 'assets/js/script.js' %}"></script>
+</body>
+</html>

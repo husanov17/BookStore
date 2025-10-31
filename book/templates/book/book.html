@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ book.title }} | BookStore</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">📚 BookStore</div>
+    <nav class="nav-links">
+      <a href="{% url 'dashboard' %}">Bosh sahifa</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'logout_user' %}">Chiqish</a>
+      {% else %}
+        <a href="{% url 'login_user' %}">Kirish</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<section class="book-detail container">
+  <h2>{{ book.title }}</h2>
+  <p><strong>Muallif:</strong> {{ book.author }}</p>
+  <p><strong>Kategoriya:</strong> {{ book.category.name }} ({{ book.category.get_language_display }})</p>
+  <p><strong>Narxi:</strong> {{ book.price }} so'm</p>
+  <p>{{ book.description }}</p>
+</section>
+
+<section class="comments container">
+  <h3>Izohlar</h3>
+  {% if user.is_authenticated %}
+    <form method="post">
+      {% csrf_token %}
+      <textarea name="content" placeholder="Izoh yozing..." required></textarea>
+      <button type="submit">Yuborish</button>
+    </form>
+  {% else %}
+    <p>Izoh qoldirish uchun <a href="{% url 'login_user' %}">kiring</a>.</p>
+  {% endif %}
+
+  <div class="comments-list">
+    {% for comment in comments %}
+      <div class="comment-card">
+        <strong>{{ comment.user.username }}</strong> - {{ comment.created_at|date:"d.m.Y H:i" }}
+        <p>{{ comment.content }}</p>
+      </div>
+    {% empty %}
+      <p>Hali izoh yo'q.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 BookStore</p>
+  </div>
+</footer>
+
+</body>
+</html>

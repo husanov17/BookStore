@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ category.name }} | BookStore</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">📚 BookStore</div>
+    <nav class="nav-links">
+      <a href="{% url 'dashboard' %}">Bosh sahifa</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'logout_user' %}">Chiqish</a>
+      {% else %}
+        <a href="{% url 'login_user' %}">Kirish</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<section class="books container">
+  <h2>{{ category.name }} kitoblari</h2>
+  <div class="book-grid">
+    {% for book in books %}
+      <div class="book-card">
+        {{book.image.url}}
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+        <span class="price">{{ book.price|floatformat:0 }} som</span>
+        <a href="{% url 'detail' book.id %}" class="btn">Batafsil</a>
+      </div>
+    {% empty %}
+      <p>Bu kategoriya uchun kitoblar mavjud emas.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 BookStore</p>
+  </div>
+</footer>
+
+<script src="{% static 'assets/js/script.js' %}"></script>
+</body>
+</html>
